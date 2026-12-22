@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Booking | Rian Thai Spa Bangalore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FAF8F5; }
+    h1, h2 { font-family: 'Playfair Display', serif; }
+    .btn-wa { background-color: #25D366; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-lg text-[#C80070]">← Rian Thai Spa</a>
+      <a href="services.html" class="text-sm font-semibold text-gray-700 hover:text-[#C80070]">Services</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <h1 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-2">Contact Rian Thai Spa Bangalore</h1>
+    <p class="text-center text-gray-600 mb-8">Select your preferred branch below to connect directly via Call or WhatsApp Tab.</p>
+
+    <div class="bg-white p-6 md:p-8 rounded-3xl border border-gray-200 shadow-sm mb-10">
+      <h2 class="text-2xl font-bold mb-4">Quick Appointment Request</h2>
+      <form onsubmit="sendToWhatsApp(event)" class="grid md:grid-cols-2 gap-4">
+        <input id="custName" required type="text" placeholder="Your Name" class="border rounded-xl px-4 py-3 text-sm w-full">
+        <select id="branchSelect" class="border rounded-xl px-4 py-3 text-sm w-full">
+          <option value="918792463975|Kalyan Nagar">Kalyan Nagar (HRBR Layout)</option>
+          <option value="918951066882|J.P. Nagar">J.P. Nagar (5th Phase)</option>
+          <option value="919845108774|Indiranagar">Indiranagar (80 Feet Rd)</option>
+          <option value="919606946656|New BEL Road">New BEL Road (MSR Nagar)</option>
+          <option value="919606919198|Marathahalli">Marathahalli (ORR)</option>
+        </select>
+        <select id="serviceSelect" class="border rounded-xl px-4 py-3 text-sm w-full">
+          <option>Dry Thai Massage (₹1,999+)</option>
+          <option>Aroma Therapy Massage (₹2,199+)</option>
+          <option>Balinese Massage (₹2,799+)</option>
+          <option>Swedish Massage (₹2,999+)</option>
+          <option>Deep Tissue Massage (₹2,999+)</option>
+          <option>Couple Massage (₹4,999+)</option>
+          <option>VIP Session (₹3,999+)</option>
+          <option>VVIP Royal Jacuzzi Session (₹5,999+)</option>
+          <option>Turkish Hamam (₹5,999+)</option>
+          <option>Foot Massage (₹999+)</option>
+        </select>
+        <input id="prefTime" type="text" placeholder="Preferred Date / Time (e.g. Today 6 PM)" class="border rounded-xl px-4 py-3 text-sm w-full">
+        <button type="submit" class="md:col-span-2 btn-wa py-3.5 rounded-xl font-bold text-sm shadow">WhatsApp Tab</button>
+      </form>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 text-sm">
+      <div class="bg-white p-5 rounded-2xl border"><strong>Kalyan Nagar:</strong> 87924 63975<br><span class="text-gray-500">HRBR Layout 2nd Block, 560043</span></div>
+      <div class="bg-white p-5 rounded-2xl border"><strong>J.P. Nagar:</strong> 89510 66882<br><span class="text-gray-500">5th Phase, Srikara Arcade, 560078</span></div>
+      <div class="bg-white p-5 rounded-2xl border"><strong>Indiranagar:</strong> 98451 08774<br><span class="text-gray-500">80 Feet Rd, HAL 2nd Stage, 560008</span></div>
+      <div class="bg-white p-5 rounded-2xl border"><strong>New BEL Road:</strong> 96069 46656<br><span class="text-gray-500">MSR Nagar, Mathikere, 560054</span></div>
+      <div class="bg-white p-5 rounded-2xl border md:col-span-2"><strong>Marathahalli:</strong> 96069 19198 / 96069 19199<br><span class="text-gray-500">2nd Floor, Venkatadri Plaza, ORR, 560037</span></div>
+    </div>
+  </main>
+
+  <script>
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value;
+      const [phone, branch] = document.getElementById('branchSelect').value.split('|');
+      const service = document.getElementById('serviceSelect').value;
+      const time = document.getElementById('prefTime').value || 'Flexible';
+      const msg = encodeURIComponent(`Hi Rian Thai Spa (${branch}), my name is ${name}. I would like to inquire about ${service}. Preferred time: ${time}.`);
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>

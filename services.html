@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services & Pricing | Rian Thai Spa Bangalore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FAF8F5; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    .btn-wa { background-color: #25D366; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-lg text-[#C80070]">← Rian Thai Spa</a>
+      <a href="contact.html" class="btn-wa px-4 py-2 rounded-full text-sm font-semibold">WhatsApp Tab</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-10">
+    <h1 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-2">Signature Spa Services & Pricing</h1>
+    <p class="text-center text-gray-600 mb-10">Available across Kalyan Nagar, J.P. Nagar, Indiranagar, New BEL Road & Marathahalli.</p>
+
+    <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <script>
+    const services = [
+      { name: "Dry Thai Massage", price: "₹1,999 onwards", img: "Dry Thai Massage.jpg", desc: "Traditional Thai stretching & pressure-point therapy. No oil. 60 / 90 min." },
+      { name: "Aroma Therapy Massage", price: "₹2,199 onwards", img: "Aroma Therapy Massage.jpg", desc: "Soothing massage with premium essential oils to reduce stress & calm the mind." },
+      { name: "Balinese Massage", price: "₹2,799 onwards", img: "Balinese Massage.jpg", desc: "Blend of gentle stretches, acupressure & aromatherapy oils." },
+      { name: "Swedish Massage", price: "₹2,999 onwards", img: "Swedish Massage.jpg", desc: "Gentle, relaxing full-body massage with long, smooth strokes." },
+      { name: "Deep Tissue Massage", price: "₹2,999 onwards", img: "Deep Tissue Massage.jpg", desc: "Slow, deep pressure to release chronic muscle tension & knots." },
+      { name: "Scrub & Body Polishing", price: "₹2,999 onwards", img: "Scrub & Body Polishing.jpg", desc: "Full-body exfoliation & polishing for soft, radiant skin." },
+      { name: "Foot Massage", price: "₹999 onwards", img: "Foot Massage.jpg", desc: "Relaxing foot reflexology to relieve tired feet & improve circulation." },
+      { name: "Semi VIP Session", price: "₹3,499 onwards", img: "Semi VIP Session.jpg", desc: "Premium private room, upgraded ambience & extended therapy." },
+      { name: "VIP Session", price: "₹3,999 onwards", img: "VIP Session.jpg", desc: "Exclusive VIP room, premium oils & luxury setup." },
+      { name: "Couple Massage", price: "₹4,999 onwards", img: "Couple Massage.jpg", desc: "Private couple suite with candles & side-by-side relaxing massage." },
+      { name: "VVIP Royal Jacuzzi Session", price: "₹5,999 onwards", img: "VVIP Royal Jacuzzi Session.jpg", desc: "Luxury jacuzzi soak + full-body massage in a VVIP suite." },
+      { name: "Turkish Hamam", price: "₹5,999 onwards", img: "Turkish Hamam.jpg", desc: "Traditional Turkish steam, scrub & foam detox ritual." }
+    ];
+
+    document.getElementById('servicesGrid').innerHTML = services.map(s => `
+      <div class="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <img src="${s.img}" alt="${s.name}" class="w-full h-52 object-cover" onerror="this.style.background='#f3e8ee'">
+          <div class="p-5">
+            <div class="flex justify-between items-start gap-2">
+              <h2 class="text-lg font-bold text-gray-900">${s.name}</h2>
+              <span class="text-xs font-bold text-[#C80070] whitespace-nowrap">${s.price}</span>
+            </div>
+            <p class="text-sm text-gray-600 mt-2">${s.desc}</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <a href="contact.html" class="btn-wa block text-center py-2.5 rounded-xl text-sm font-semibold">WhatsApp Tab</a>
+        </div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>
