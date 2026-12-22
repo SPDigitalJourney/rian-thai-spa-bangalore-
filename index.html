@@ -10,11 +10,34 @@
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FAF8F5; color: #1F2937; }
     h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    /* Hero 360 Glow */
     @keyframes glowPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.55); }
-      50% { box-shadow: 0 0 24px 6px rgba(200, 0, 112, 0.25); }
+      50% { box-shadow: 0 0 26px 8px rgba(200, 0, 112, 0.25); }
     }
     .hero-360-frame { animation: glowPulse 4s ease-in-out infinite; }
+
+    /* Animated Shimmer / Ambient Motion for Hero Text Area */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-14px) scale(1.06); opacity: 0.7; }
+    }
+    @keyframes shimmerText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-orb-1 { animation: floatSlow 6s ease-in-out infinite; }
+    .hero-orb-2 { animation: floatSlow 8s ease-in-out infinite reverse; }
+    .animated-headline {
+      background: linear-gradient(90deg, #111827, #C80070, #C5A059, #111827);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 7s ease infinite;
+    }
+
     .btn-wa { background-color: #25D366; color: #ffffff; }
     .btn-wa:hover { background-color: #1ebe5d; }
   </style>
@@ -24,7 +47,7 @@
     "@type": "Organization",
     "name": "Rian Thai Spa Bangalore",
     "url": "https://rianthaispabangalore.com/",
-    "logo": "rian-logo.png"
+    "logo": "rian-logo_2.png"
   }
   </script>
 </head>
@@ -34,7 +57,7 @@
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3">
-        <img src="rian-logo.png" alt="Rian Thai Spa Logo" class="h-10 w-10 object-contain rounded-full border border-[#C80070]/20" onerror="this.style.display='none'">
+        <img src="rian-logo_2.png" alt="Rian Thai Spa Logo" class="h-11 w-11 object-contain rounded-full border border-[#C80070]/30 bg-white shadow-sm">
         <div>
           <div class="font-bold text-lg text-[#C80070] leading-tight">Rian Thai Spa</div>
           <div class="text-xs text-gray-500">5 Luxury Branches • Bengaluru</div>
@@ -53,21 +76,42 @@
           </div>
         </div>
         <a href="services.html" class="hover:text-[#C80070]">Services</a>
+        <a href="#blog" class="hover:text-[#C80070]">Blog</a>
+        <a href="#faq" class="hover:text-[#C80070]">Q&A</a>
         <a href="contact.html" class="hover:text-[#C80070]">Contact</a>
       </nav>
       <a href="contact.html" class="btn-wa px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition">WhatsApp Tab</a>
     </div>
   </header>
 
-  <!-- Hero Section with Animated Reception 360° View -->
-  <section class="max-w-7xl mx-auto px-4 pt-8 pb-12 grid lg:grid-cols-2 gap-8 items-center">
-    <div>
-      <span class="inline-block bg-[#C80070]/10 text-[#C80070] text-xs font-semibold px-3 py-1 rounded-full mb-3">★ 4.9 Rated on Google Maps • Open Daily 10 AM – 10 PM</span>
-      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-4">Authentic Thai Massage & Luxury Day Spa in Bengaluru</h1>
-      <p class="text-gray-600 mb-6">Experience traditional Thai stretching, couples suites, jacuzzi, sauna & aromatherapy across 5 serene branches in Bengaluru.</p>
+  <!-- Hero Section with Animated Text Area + Live 360° Reception Preview -->
+  <section class="relative overflow-hidden max-w-7xl mx-auto px-4 pt-8 pb-12 grid lg:grid-cols-2 gap-8 items-center">
+    <!-- Left Column: Animated Ambient Text Block -->
+    <div class="relative z-10 p-6 md:p-8 rounded-3xl bg-white/75 backdrop-blur border border-[#C5A059]/30 shadow-sm overflow-hidden">
+      <div class="hero-orb-1 absolute -top-12 -left-12 w-44 h-44 rounded-full bg-pink-200/50 blur-3xl pointer-events-none"></div>
+      <div class="hero-orb-2 absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-amber-200/50 blur-3xl pointer-events-none"></div>
 
-      <!-- Branch-Specific Call Selector (No single number) -->
-      <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm mb-5">
+      <span class="relative inline-flex items-center gap-2 bg-[#C80070]/10 text-[#C80070] text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        <span class="h-2 w-2 rounded-full bg-[#C80070] animate-ping"></span>
+        ★ 4.9 Rated on Google Maps • Open Daily 10 AM – 10 PM
+      </span>
+
+      <h1 class="relative text-4xl md:text-5xl font-bold leading-tight mb-4 animated-headline">
+        Authentic Thai Massage & Luxury Day Spa in Bengaluru
+      </h1>
+
+      <p class="relative text-gray-700 mb-3 text-base">
+        Experience traditional Thai stretching, couples suites, jacuzzi, sauna & aromatherapy across 5 serene branches in Bengaluru.
+      </p>
+
+      <!-- Rotating Animated Highlight Ticker -->
+      <div class="relative mb-5 text-xs font-semibold text-[#C80070] bg-pink-50 border border-pink-100 rounded-xl px-3.5 py-2 flex items-center gap-2">
+        <span>✨ Now Featuring:</span>
+        <span id="rotatingFeature" class="transition-opacity duration-500">Private Couple Suites & Candlelight Ambience</span>
+      </div>
+
+      <!-- Branch-Specific Call Selector -->
+      <div class="relative bg-white/95 p-4 rounded-2xl border border-gray-200 shadow-sm mb-5">
         <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Call Your Nearest Branch Directly</div>
         <div class="flex flex-wrap gap-2">
           <a href="tel:+918792463975" class="px-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-xs font-semibold hover:border-[#C80070] hover:text-[#C80070]">📞 Kalyan Nagar: 87924 63975</a>
@@ -78,36 +122,36 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-3">
+      <div class="relative flex flex-wrap gap-3">
         <a href="services.html" class="bg-[#C80070] hover:bg-[#a6005d] text-white px-6 py-3 rounded-full font-semibold text-sm shadow">View All 12 Services</a>
-        <a href="contact.html" class="btn-wa px-6 py-3 rounded-full font-semibold text-sm shadow">WhatsApp Tab</a>
+        <a href="#leadFunnel" class="btn-wa px-6 py-3 rounded-full font-semibold text-sm shadow">WhatsApp Tab</a>
       </div>
     </div>
 
-    <!-- Animated 360 Reception Preview -->
+    <!-- Right Column: Animated 360 Reception Preview (All 5 Branches Included) -->
     <div class="relative rounded-3xl overflow-hidden border-2 border-[#C5A059] hero-360-frame bg-white">
-      <div class="absolute top-3 left-3 z-10 bg-black/70 text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-2">
+      <div class="absolute top-3 left-3 z-10 bg-black/75 text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-2">
         <span class="h-2 w-2 rounded-full bg-green-400 animate-ping"></span>
         Live 360° Reception View
       </div>
-      <div class="absolute top-3 right-3 z-10 flex gap-1">
-        <button onclick="switchHeroTour(0)" class="bg-white/90 text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-[#C80070] hover:text-white">Kalyan</button>
-        <button onclick="switchHeroTour(1)" class="bg-white/90 text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-[#C80070] hover:text-white">J.P. Nagar</button>
-        <button onclick="switchHeroTour(2)" class="bg-white/90 text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-[#C80070] hover:text-white">Indiranagar</button>
-        <button onclick="switchHeroTour(3)" class="bg-white/90 text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-[#C80070] hover:text-white">Marathahalli</button>
+      <div class="absolute top-3 right-3 z-10 flex flex-wrap justify-end gap-1 max-w-[70%]">
+        <button onclick="switchHeroTour(0)" class="bg-white/95 text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-[#C80070] hover:text-white shadow">Kalyan</button>
+        <button onclick="switchHeroTour(1)" class="bg-white/95 text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-[#C80070] hover:text-white shadow">J.P. Nagar</button>
+        <button onclick="switchHeroTour(2)" class="bg-white/95 text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-[#C80070] hover:text-white shadow">Indiranagar</button>
+        <button onclick="switchHeroTour(3)" class="bg-white/95 text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-[#C80070] hover:text-white shadow">New BEL</button>
+        <button onclick="switchHeroTour(4)" class="bg-white/95 text-[11px] font-semibold px-2.5 py-1 rounded-full hover:bg-[#C80070] hover:text-white shadow">Marathahalli</button>
       </div>
-      <iframe id="heroTourFrame" src="https://www.google.com/maps/embed?pb=!4v1797477346859!6m8!1m7!1sCAoSHENJQUJJaEJQbjFCYi1TRGxfelZJUGQySE44T1c.!2m2!1d0!2d0!3f311.97238475311013!4f-2.546277643391605!5f0.4000000000000002" class="w-full h-[360px] md:h-[420px]" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe id="heroTourFrame" src="https://www.google.com/maps/embed?pb=!4v1797477346859!6m8!1m7!1sCAoSHENJQUJJaEJQbjFCYi1TRGxfelZJUGQySE44T1c.!2m2!1d0!2d0!3f311.97238475311013!4f-2.546277643391605!5f0.4000000000000002" class="w-full h-[380px] md:h-[440px]" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </section>
 
   <!-- 5 Branches Grid -->
-  <section class="max-w-7xl mx-auto px-4 py-12">
-    <div class="text-center mb-10">
+  <section class="max-w-7xl mx-auto px-4 py-10">
+    <div class="text-center mb-8">
       <h2 class="text-3xl font-bold text-gray-900">Our 5 Bengaluru Branches</h2>
-      <p class="text-gray-600 mt-2">Select a branch to explore its Reception 360° virtual tour, live map, and direct booking.</p>
+      <p class="text-gray-600 mt-1">Select a branch to explore its Reception 360° virtual tour, live map, and direct booking.</p>
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Kalyan Nagar -->
       <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col justify-between">
         <div>
           <h3 class="text-xl font-bold text-[#C80070]">Kalyan Nagar (HRBR Layout)</h3>
@@ -121,7 +165,6 @@
         </div>
       </div>
 
-      <!-- J.P. Nagar -->
       <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col justify-between">
         <div>
           <h3 class="text-xl font-bold text-[#C80070]">J.P. Nagar (5th Phase)</h3>
@@ -135,7 +178,6 @@
         </div>
       </div>
 
-      <!-- Indiranagar -->
       <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col justify-between">
         <div>
           <h3 class="text-xl font-bold text-[#C80070]">Indiranagar (80 Feet Rd)</h3>
@@ -149,7 +191,6 @@
         </div>
       </div>
 
-      <!-- New BEL Road -->
       <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col justify-between">
         <div>
           <h3 class="text-xl font-bold text-[#C80070]">New BEL Road (MSR Nagar)</h3>
@@ -163,7 +204,6 @@
         </div>
       </div>
 
-      <!-- Marathahalli -->
       <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col justify-between">
         <div>
           <h3 class="text-xl font-bold text-[#C80070]">Marathahalli (ORR)</h3>
@@ -179,8 +219,86 @@
     </div>
   </section>
 
+  <!-- Quick Lead Funnel Section -->
+  <section id="leadFunnel" class="max-w-5xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-3xl p-6 md:p-8 border border-[#C5A059]/40 shadow-sm">
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#C80070]">Instant Appointment Funnel</span>
+        <h2 class="text-3xl font-bold text-gray-900 mt-1">Reserve Your Session via WhatsApp</h2>
+      </div>
+      <form onsubmit="submitLeadFunnel(event)" class="grid md:grid-cols-2 gap-4">
+        <input id="lfName" type="text" required placeholder="Your Full Name" class="border rounded-xl px-4 py-3 text-sm w-full">
+        <select id="lfBranch" class="border rounded-xl px-4 py-3 text-sm w-full">
+          <option value="918792463975|Kalyan Nagar">Kalyan Nagar (HRBR Layout)</option>
+          <option value="918951066882|J.P. Nagar">J.P. Nagar (5th Phase)</option>
+          <option value="919845108774|Indiranagar">Indiranagar (80 Feet Rd)</option>
+          <option value="919606946656|New BEL Road">New BEL Road (MSR Nagar)</option>
+          <option value="919606919198|Marathahalli">Marathahalli (ORR)</option>
+        </select>
+        <select id="lfService" class="border rounded-xl px-4 py-3 text-sm w-full">
+          <option>Dry Thai Massage (₹1,999+)</option>
+          <option>Aroma Therapy Massage (₹2,199+)</option>
+          <option>Balinese Massage (₹2,799+)</option>
+          <option>Swedish Massage (₹2,999+)</option>
+          <option>Deep Tissue Massage (₹2,999+)</option>
+          <option>Couple Massage (₹4,999+)</option>
+          <option>VIP Session (₹3,999+)</option>
+          <option>VVIP Royal Jacuzzi Session (₹5,999+)</option>
+          <option>Turkish Hamam (₹5,999+)</option>
+          <option>Foot Massage (₹999+)</option>
+        </select>
+        <input id="lfTime" type="text" placeholder="Preferred Time (e.g. Today 6:30 PM)" class="border rounded-xl px-4 py-3 text-sm w-full">
+        <button type="submit" class="md:col-span-2 btn-wa py-3.5 rounded-xl font-bold text-sm shadow">WhatsApp Tab</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Wellness Blog Posts -->
+  <section id="blog" class="max-w-7xl mx-auto px-4 py-10">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-bold text-gray-900">Wellness Journal & Local Guides</h2>
+      <p class="text-gray-600 mt-1">Helpful tips from our certified therapists across Bengaluru.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl p-6 border shadow-sm">
+        <span class="text-xs font-bold text-[#C80070]">THERAPY GUIDE</span>
+        <h3 class="text-lg font-bold mt-2">Dry Thai vs. Deep Tissue: Which Is Better for IT Desk Pain?</h3>
+        <p class="text-sm text-gray-600 mt-2">Dry Thai uses assisted yoga stretching with no oil to unlock stiff hips and shoulders, while Deep Tissue targets stubborn knots with warm oil.</p>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border shadow-sm">
+        <span class="text-xs font-bold text-[#C80070]">COUPLES RETREAT</span>
+        <h3 class="text-lg font-bold mt-2">Best Private Couple Massage Suites in Bengaluru</h3>
+        <p class="text-sm text-gray-600 mt-2">Celebrate anniversaries or weekend resets with side-by-side therapy, candlelight ambience, and jacuzzi options at Kalyan Nagar, Indiranagar & Marathahalli.</p>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border shadow-sm">
+        <span class="text-xs font-bold text-[#C80070]">SKIN & DETOX</span>
+        <h3 class="text-lg font-bold mt-2">Why Turkish Hamam Is the Ultimate Monthly Detox Ritual</h3>
+        <p class="text-sm text-gray-600 mt-2">Steam, full-body exfoliation, and traditional foam cleansing help remove city tan, dead skin, and deep fatigue in a single 90-minute session.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Q&A / FAQ Accordion -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 py-10">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-6">Questions & Answers (FAQ)</h2>
+    <div class="space-y-3">
+      <details class="bg-white rounded-2xl p-5 border shadow-sm" open>
+        <summary class="font-bold cursor-pointer text-gray-900">What are the opening hours of Rian Thai Spa Bangalore?</summary>
+        <p class="text-sm text-gray-600 mt-2">All 5 branches (Kalyan Nagar, J.P. Nagar, Indiranagar, New BEL Road & Marathahalli) are open daily from 10:00 AM to 10:00 PM.</p>
+      </details>
+      <details class="bg-white rounded-2xl p-5 border shadow-sm">
+        <summary class="font-bold cursor-pointer text-gray-900">Do you offer private couple rooms and jacuzzi suites?</summary>
+        <p class="text-sm text-gray-600 mt-2">Yes, we offer private couple massage suites starting at ₹4,999 onwards and VVIP Royal Jacuzzi sessions starting at ₹5,999 onwards.</p>
+      </details>
+      <details class="bg-white rounded-2xl p-5 border shadow-sm">
+        <summary class="font-bold cursor-pointer text-gray-900">How do I book an appointment quickly?</summary>
+        <p class="text-sm text-gray-600 mt-2">Tap the Call button for your nearest branch or use the green WhatsApp Tab to confirm your slot instantly.</p>
+      </details>
+    </div>
+  </section>
+
   <!-- Footer -->
-  <footer class="bg-gray-900 text-gray-300 py-8 mt-12">
+  <footer class="bg-gray-900 text-gray-300 py-8 mt-10">
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
       <p>© 2026 Rian Thai Spa Bangalore. Strictly professional, hygienic, and therapeutic Thai day spa services.</p>
       <div class="flex gap-4">
@@ -191,11 +309,32 @@
     </div>
   </footer>
 
+  <!-- Floating AI Chat Support ("Ask Rian AI") -->
+  <div class="fixed bottom-5 right-5 z-50">
+    <div id="aiChatBox" class="hidden mb-3 w-80 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+      <div class="bg-[#C80070] text-white px-4 py-3 flex justify-between items-center">
+        <div class="font-bold text-sm">Ask Rian AI Concierge</div>
+        <button onclick="toggleAiChat()" class="text-white text-lg leading-none">×</button>
+      </div>
+      <div id="aiMessages" class="p-3 h-56 overflow-y-auto space-y-2 text-xs">
+        <div class="bg-pink-50 text-gray-800 p-2.5 rounded-xl">Hi! Ask me about prices, branches, timings, couple suites, or which massage suits you best.</div>
+      </div>
+      <form onsubmit="handleAiSubmit(event)" class="p-2 border-t flex gap-2">
+        <input id="aiInput" type="text" placeholder="Type a question..." class="flex-1 border rounded-lg px-2.5 py-1.5 text-xs">
+        <button type="submit" class="bg-[#C80070] text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Ask</button>
+      </form>
+    </div>
+    <button onclick="toggleAiChat()" class="bg-[#C80070] hover:bg-[#a6005d] text-white px-4 py-3 rounded-full shadow-xl font-bold text-sm flex items-center gap-2">
+      <span>💬</span> Ask Rian AI
+    </button>
+  </div>
+
   <script>
     const heroTours = [
       "https://www.google.com/maps/embed?pb=!4v1797477346859!6m8!1m7!1sCAoSHENJQUJJaEJQbjFCYi1TRGxfelZJUGQySE44T1c.!2m2!1d0!2d0!3f311.97238475311013!4f-2.546277643391605!5f0.4000000000000002",
       "https://www.google.com/maps/embed?pb=!4v1797480946453!6m8!1m7!1sCAoSHENJQUJJaEROTDVhRWJzYXV1WFZXc2ZrV2xNNUo.!2m2!1d12.902175!2d77.58582779999999!3f358.4398797660953!4f-16.390677997819026!5f0.7820865974627469",
       "https://www.google.com/maps/embed?pb=!4v1797481410223!6m8!1m7!1sCAoSHENJQUJJaEFkUTZ3RGFYd2FOdzJ3bm11Sk1HeU4.!2m2!1d0!2d0!3f352.83678774204384!4f-5.828385487290404!5f0.7820865974627469",
+      "https://www.google.com/maps/embed?pb=!4v1797959312004!6m8!1m7!1sCAoSHENJQUJJaEM0UjJ4N1g4NWpDQmJZLS00VGM1NlE.!2m2!1d13.0323221!2d77.56969459999999!3f342.22778175712966!4f-1.023472627081972!5f0.7820865974627469",
       "https://www.google.com/maps/embed?pb=!4v1797913302216!6m8!1m7!1sCAoSHENJQUJJaEMzVDludmdkY3NESEVkZ1B1SXgtNk4.!2m2!1d0!2d0!3f65.26114057205452!4f-3.7494440007820344!5f0.4000000000000002"
     ];
     let currentTour = 0;
@@ -206,7 +345,51 @@
     setInterval(() => {
       currentTour = (currentTour + 1) % heroTours.length;
       document.getElementById('heroTourFrame').src = heroTours[currentTour];
-    }, 14000);
+    }, 15000);
+
+    const features = [
+      "Private Couple Suites & Candlelight Ambience",
+      "Traditional Dry Thai Stretching & Deep Tissue Relief",
+      "VVIP Royal Jacuzzi & Turkish Hamam Detox",
+      "5 Luxury Branches Open Daily 10 AM – 10 PM"
+    ];
+    let fIdx = 0;
+    setInterval(() => {
+      fIdx = (fIdx + 1) % features.length;
+      document.getElementById('rotatingFeature').textContent = features[fIdx];
+    }, 3500);
+
+    function submitLeadFunnel(e) {
+      e.preventDefault();
+      const name = document.getElementById('lfName').value;
+      const [phone, branch] = document.getElementById('lfBranch').value.split('|');
+      const service = document.getElementById('lfService').value;
+      const time = document.getElementById('lfTime').value || 'Flexible';
+      const msg = encodeURIComponent(`Hi Rian Thai Spa (${branch}), my name is ${name}. I would like to book ${service}. Preferred time: ${time}.`);
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    }
+
+    function toggleAiChat() {
+      document.getElementById('aiChatBox').classList.toggle('hidden');
+    }
+    function handleAiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      const q = input.value.trim();
+      if (!q) return;
+      const box = document.getElementById('aiMessages');
+      box.innerHTML += `<div class="bg-gray-100 text-right p-2 rounded-xl">${q}</div>`;
+      const low = q.toLowerCase();
+      let reply = "All 5 branches are open 10 AM – 10 PM. Use the green WhatsApp Tab to book any service starting from ₹999 (Foot Massage) up to ₹5,999+ (Jacuzzi / Turkish Hamam).";
+      if (low.includes('price') || low.includes('cost')) reply = "Foot Massage ₹999+, Dry Thai ₹1,999+, Aroma ₹2,199+, Balinese ₹2,799+, Swedish/Deep Tissue ₹2,999+, VIP ₹3,999+, Couple ₹4,999+, VVIP Jacuzzi/Turkish Hamam ₹5,999+.";
+      else if (low.includes('pain') || low.includes('back')) reply = "For back pain or stiffness, our certified therapists recommend Deep Tissue Massage (₹2,999+) or Dry Thai Massage (₹1,999+).";
+      else if (low.includes('couple')) reply = "Our Private Couple Massage suites start at ₹4,999 onwards with candles and premium ambience.";
+      else if (low.includes('time') || low.includes('open')) reply = "Every branch is open daily from 10:00 AM to 10:00 PM.";
+      else if (low.includes('bel')) reply = "New BEL Road branch is at Aljosan, 2nd Floor, Plot No. 27, MSR Nagar, Mathikere. Call 96069 46656.";
+      box.innerHTML += `<div class="bg-pink-50 text-gray-800 p-2.5 rounded-xl">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+      input.value = '';
+    }
   </script>
 </body>
 </html>
