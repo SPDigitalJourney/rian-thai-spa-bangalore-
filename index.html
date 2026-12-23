@@ -46,6 +46,20 @@
     /* Hide scrollbar for clean horizontal pills on mobile */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom Luxury FAQ Accordion */
+    details.faq-item summary { list-style: none; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item .faq-icon { transition: transform 0.25s ease; }
+    details.faq-item[open] {
+      border-color: #C5A059;
+      box-shadow: 0 6px 20px -6px rgba(200, 0, 112, 0.14);
+    }
+    details.faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+      background-color: #C80070;
+      color: #ffffff;
+    }
   </style>
 
   <!-- Structured Data: Organization + Word-for-Word FAQPage Schema -->
@@ -142,7 +156,7 @@
         </div>
         <a href="services.html" class="hover:text-[#C80070]">Services</a>
         <a href="#blog" class="hover:text-[#C80070]">Blog</a>
-        <a href="#faq" class="hover:text-[#C80070]">Q&A</a>
+        <a href="#faq" class="hover:text-[#C80070]">Q&amp;A</a>
         <a href="contact.html" class="hover:text-[#C80070]">Contact</a>
       </nav>
       <a href="#leadFunnel" class="btn-wa px-4 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm transition">WhatsApp Tab</a>
@@ -196,10 +210,10 @@
     <div class="order-2 lg:order-1">
       <span class="inline-block bg-[#C80070]/10 text-[#C80070] text-xs font-semibold px-3 py-1 rounded-full mb-3">★ 4.9 Rated on Google Maps • Open Daily 10 AM – 10 PM</span>
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-3 animated-headline">
-        Authentic Thai Massage & Luxury Day Spa in Bengaluru
+        Authentic Thai Massage &amp; Luxury Day Spa in Bengaluru
       </h1>
       <p class="text-gray-600 text-sm sm:text-base mb-4">
-        Traditional Thai stretching, private couple suites, VVIP jacuzzi, Turkish Hamam & aromatherapy across 5 serene branches in Bengaluru.
+        Traditional Thai stretching, private couple suites, VVIP jacuzzi, Turkish Hamam &amp; aromatherapy across 5 serene branches in Bengaluru.
       </p>
 
       <!-- Compact 2-Column Direct Call Grid -->
@@ -222,8 +236,8 @@
             <span class="text-[10px] font-semibold text-gray-500 leading-tight">New BEL Rd</span>
             <span class="text-xs font-bold text-[#C80070]">📞 96069 46656</span>
           </a>
-          <a href="tel:+919606919198" class="col-span-2 flex items-center justify-between px-3 py-2 rounded-xl bg-pink-50/70 border border-[#C80070]/25 hover:border-[#C80070] transition">
-            <span class="text-[11px] font-semibold text-gray-700">Marathahalli (ORR)</span>
+          <a href="tel:+919606919198" class="col-span-2 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-pink-50/80 border border-[#C80070]/25 hover:border-[#C80070] transition">
+            <span class="text-xs font-semibold text-gray-700">Marathahalli (ORR):</span>
             <span class="text-xs font-bold text-[#C80070]">📞 96069 19198</span>
           </a>
         </div>
@@ -347,7 +361,7 @@
   <!-- Wellness Blog Posts -->
   <section id="blog" class="max-w-7xl mx-auto px-4 py-10">
     <div class="text-center mb-8">
-      <h2 class="text-3xl font-bold text-gray-900">Wellness Journal & Local Guides</h2>
+      <h2 class="text-3xl font-bold text-gray-900">Wellness Journal &amp; Local Guides</h2>
       <p class="text-gray-600 mt-1 text-sm">Helpful tips from our certified therapists across Bengaluru.</p>
     </div>
     <div class="grid md:grid-cols-3 gap-6">
@@ -359,61 +373,95 @@
       <article class="bg-white rounded-2xl p-6 border shadow-sm">
         <span class="text-xs font-bold text-[#C80070]">COUPLES RETREAT</span>
         <h3 class="text-lg font-bold mt-2">Best Private Couple Massage Suites in Bengaluru</h3>
-        <p class="text-sm text-gray-600 mt-2">Celebrate anniversaries or weekend resets with side-by-side therapy, candlelight ambience, and jacuzzi options at Kalyan Nagar, Indiranagar & Marathahalli.</p>
+        <p class="text-sm text-gray-600 mt-2">Celebrate anniversaries or weekend resets with side-by-side therapy, candlelight ambience, and jacuzzi options at Kalyan Nagar, Indiranagar &amp; Marathahalli.</p>
       </article>
       <article class="bg-white rounded-2xl p-6 border shadow-sm">
-        <span class="text-xs font-bold text-[#C80070]">SKIN & DETOX</span>
+        <span class="text-xs font-bold text-[#C80070]">SKIN &amp; DETOX</span>
         <h3 class="text-lg font-bold mt-2">Why Turkish Hamam Is the Ultimate Monthly Detox Ritual</h3>
         <p class="text-sm text-gray-600 mt-2">Steam, full-body exfoliation, and traditional foam cleansing help remove city tan, dead skin, and deep fatigue in a single 90-minute session.</p>
       </article>
     </div>
   </section>
 
-  <!-- AI-Enabled Q&A / FAQ Accordion (Matches FAQPage JSON-LD Word-for-Word) -->
-  <section id="faq" class="max-w-4xl mx-auto px-4 py-10">
-    <h2 class="text-3xl font-bold text-center text-gray-900 mb-2">Questions & Answers (FAQ)</h2>
-    <p class="text-center text-sm text-gray-600 mb-6">Everything you need to know about Rian Thai Spa across Bengaluru.</p>
+  <!-- Upgraded Luxury Q&A / FAQ Accordion (Matches FAQPage JSON-LD Word-for-Word) -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 py-12">
+    <div class="text-center mb-8">
+      <span class="inline-block bg-[#C80070]/10 text-[#C80070] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Help &amp; Local Guide</span>
+      <h2 class="text-3xl font-bold text-gray-900">Questions &amp; Answers</h2>
+      <p class="text-sm text-gray-600 mt-1">Everything you need to know about Rian Thai Spa across Bengaluru.</p>
+    </div>
+
     <div class="space-y-3">
-      <details class="bg-white rounded-2xl p-5 border shadow-sm" open>
-        <summary class="font-bold cursor-pointer text-gray-900">Which is the best Thai spa in Marathahalli, Bengaluru?</summary>
-        <p class="text-sm text-gray-600 mt-2">Rian Luxury Thai Spa in Marathahalli (2nd Floor, Venkatadri Plaza, 88, Outer Ring Road, next to Nandana Palace) is one of the top-rated day spas serving Marathahalli, ORR, and Sarjapur Road. Open daily from 10:00 AM to 10:00 PM, it offers authentic Thai massage, private couple suites, deep tissue therapy, and Balinese massage with certified therapists. Call 96069 19198 or use the green WhatsApp Tab to book.</p>
+      <details class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden transition" open>
+        <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-gray-900">
+          <span>Which is the best Thai spa in Marathahalli, Bengaluru?</span>
+          <span class="faq-icon shrink-0 h-7 w-7 rounded-full bg-pink-50 text-[#C80070] flex items-center justify-center text-lg font-bold leading-none">+</span>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100">
+          Rian Luxury Thai Spa in Marathahalli (2nd Floor, Venkatadri Plaza, 88, Outer Ring Road, next to Nandana Palace) is one of the top-rated day spas serving Marathahalli, ORR, and Sarjapur Road. Open daily from 10:00 AM to 10:00 PM, it offers authentic Thai massage, private couple suites, deep tissue therapy, and Balinese massage with certified therapists. Call 96069 19198 or use the green WhatsApp Tab to book.
+        </div>
       </details>
 
-      <details class="bg-white rounded-2xl p-5 border shadow-sm">
-        <summary class="font-bold cursor-pointer text-gray-900">Where can I find a luxury spa near me in Bengaluru with 5 branches?</summary>
-        <p class="text-sm text-gray-600 mt-2">Rian Thai Spa operates 5 easily accessible branches across Bengaluru: Kalyan Nagar (HRBR Layout), J.P. Nagar (5th Phase), Indiranagar (80 Feet Road), New BEL Road (MSR Nagar), and Marathahalli (Outer Ring Road). Every branch features hygienic private suites, transparent pricing starting at ₹999, and daily hours from 10:00 AM to 10:00 PM. Select your nearest branch to view its 360° Reception tour and live Google Map.</p>
+      <details class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden transition">
+        <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-gray-900">
+          <span>Where can I find a luxury spa near me in Bengaluru with 5 branches?</span>
+          <span class="faq-icon shrink-0 h-7 w-7 rounded-full bg-pink-50 text-[#C80070] flex items-center justify-center text-lg font-bold leading-none">+</span>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100">
+          Rian Thai Spa operates 5 easily accessible branches across Bengaluru: Kalyan Nagar (HRBR Layout), J.P. Nagar (5th Phase), Indiranagar (80 Feet Road), New BEL Road (MSR Nagar), and Marathahalli (Outer Ring Road). Every branch features hygienic private suites, transparent pricing starting at ₹999, and daily hours from 10:00 AM to 10:00 PM. Select your nearest branch to view its 360° Reception tour and live Google Map.
+        </div>
       </details>
 
-      <details class="bg-white rounded-2xl p-5 border shadow-sm">
-        <summary class="font-bold cursor-pointer text-gray-900">Where is the best couple massage near me in Bengaluru, and what is the price?</summary>
-        <p class="text-sm text-gray-600 mt-2">Rian Thai Spa offers private couple massage suites starting at ₹4,999 onwards across our Bengaluru branches, including Marathahalli, Indiranagar, Kalyan Nagar, J.P. Nagar, and New BEL Road. Each couple session includes a private suite with candlelight ambience and side-by-side therapy—ideal for anniversaries and weekend dates. Reserve your preferred slot directly via the WhatsApp Tab.</p>
+      <details class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden transition">
+        <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-gray-900">
+          <span>Where is the best couple massage near me in Bengaluru, and what is the price?</span>
+          <span class="faq-icon shrink-0 h-7 w-7 rounded-full bg-pink-50 text-[#C80070] flex items-center justify-center text-lg font-bold leading-none">+</span>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100">
+          Rian Thai Spa offers private couple massage suites starting at ₹4,999 onwards across our Bengaluru branches, including Marathahalli, Indiranagar, Kalyan Nagar, J.P. Nagar, and New BEL Road. Each couple session includes a private suite with candlelight ambience and side-by-side therapy—ideal for anniversaries and weekend dates. Reserve your preferred slot directly via the WhatsApp Tab.
+        </div>
       </details>
 
-      <details class="bg-white rounded-2xl p-5 border shadow-sm">
-        <summary class="font-bold cursor-pointer text-gray-900">Which massage is best for back pain, neck stiffness, and IT desk stress?</summary>
-        <p class="text-sm text-gray-600 mt-2">For chronic back pain, muscle knots, and long desk hours in Bengaluru, our certified therapists recommend Deep Tissue Massage (₹2,999 onwards) or traditional oil-free Dry Thai Massage (₹1,999 onwards). Deep Tissue targets tight muscle layers with firm pressure, while Dry Thai combines assisted stretching and pressure-point therapy to restore flexibility.</p>
+      <details class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden transition">
+        <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-gray-900">
+          <span>Which massage is best for back pain, neck stiffness, and IT desk stress?</span>
+          <span class="faq-icon shrink-0 h-7 w-7 rounded-full bg-pink-50 text-[#C80070] flex items-center justify-center text-lg font-bold leading-none">+</span>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100">
+          For chronic back pain, muscle knots, and long desk hours in Bengaluru, our certified therapists recommend Deep Tissue Massage (₹2,999 onwards) or traditional oil-free Dry Thai Massage (₹1,999 onwards). Deep Tissue targets tight muscle layers with firm pressure, while Dry Thai combines assisted stretching and pressure-point therapy to restore flexibility.
+        </div>
       </details>
 
-      <details class="bg-white rounded-2xl p-5 border shadow-sm">
-        <summary class="font-bold cursor-pointer text-gray-900">What are the full spa service prices at Rian Thai Spa Bangalore?</summary>
-        <p class="text-sm text-gray-600 mt-2">Transparent starting prices across our Bengaluru branches are: Foot Massage ₹999+, Dry Thai Massage ₹1,999+, Aroma Therapy ₹2,199+, Balinese Massage ₹2,799+, Swedish Massage ₹2,999+, Deep Tissue Massage ₹2,999+, Scrub & Body Polishing ₹2,999+, Semi VIP Session ₹3,499+, VIP Session ₹3,999+, Couple Massage ₹4,999+, VVIP Royal Jacuzzi Session ₹5,999+, and Turkish Hamam ₹5,999+.</p>
+      <details class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden transition">
+        <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-gray-900">
+          <span>What are the full spa service prices at Rian Thai Spa Bangalore?</span>
+          <span class="faq-icon shrink-0 h-7 w-7 rounded-full bg-pink-50 text-[#C80070] flex items-center justify-center text-lg font-bold leading-none">+</span>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100">
+          Transparent starting prices across our Bengaluru branches are: Foot Massage ₹999+, Dry Thai Massage ₹1,999+, Aroma Therapy ₹2,199+, Balinese Massage ₹2,799+, Swedish Massage ₹2,999+, Deep Tissue Massage ₹2,999+, Scrub &amp; Body Polishing ₹2,999+, Semi VIP Session ₹3,499+, VIP Session ₹3,999+, Couple Massage ₹4,999+, VVIP Royal Jacuzzi Session ₹5,999+, and Turkish Hamam ₹5,999+.
+        </div>
       </details>
 
-      <details class="bg-white rounded-2xl p-5 border shadow-sm">
-        <summary class="font-bold cursor-pointer text-gray-900">How do I book an appointment at Rian Thai Spa via WhatsApp or call?</summary>
-        <p class="text-sm text-gray-600 mt-2">Booking takes under 30 seconds. Tap the Call button for your nearest branch—Kalyan Nagar (87924 63975), J.P. Nagar (89510 66882), Indiranagar (98451 08774), New BEL Road (96069 46656), or Marathahalli (96069 19198 / 96069 19199)—or tap the green WhatsApp Tab to confirm your preferred therapy and time slot instantly.</p>
+      <details class="faq-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden transition">
+        <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-gray-900">
+          <span>How do I book an appointment at Rian Thai Spa via WhatsApp or call?</span>
+          <span class="faq-icon shrink-0 h-7 w-7 rounded-full bg-pink-50 text-[#C80070] flex items-center justify-center text-lg font-bold leading-none">+</span>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100">
+          Booking takes under 30 seconds. Tap the Call button for your nearest branch—Kalyan Nagar (87924 63975), J.P. Nagar (89510 66882), Indiranagar (98451 08774), New BEL Road (96069 46656), or Marathahalli (96069 19198 / 96069 19199)—or tap the green WhatsApp Tab to confirm your preferred therapy and time slot instantly.
+        </div>
       </details>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-gray-900 text-gray-300 py-8 mt-10">
+  <!-- Footer (Extra bottom padding on mobile so Ask Rian AI never overlaps text) -->
+  <footer class="bg-gray-900 text-gray-300 pt-8 pb-20 md:pb-8 mt-10">
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
       <p>© 2026 Rian Thai Spa Bangalore. Strictly professional, hygienic, and therapeutic Thai day spa services.</p>
       <div class="flex gap-4">
         <a href="services.html" class="hover:text-white">Services</a>
         <a href="contact.html" class="hover:text-white">Contact</a>
-        <span>Wellness & Etiquette Guidelines</span>
+        <span>Wellness &amp; Etiquette Guidelines</span>
       </div>
     </div>
   </footer>
